@@ -34,6 +34,9 @@ def collect_coffee_price(
     if df.empty:
         raise ValueError("No data was collected. Please check the ticker or date range.")
 
+    if isinstance(df.columns, pd.MultiIndex):
+        df.columns = df.columns.get_level_values(0)
+
     df = df.reset_index()
 
     df.columns = [col.lower().replace(" ", "_") for col in df.columns]
